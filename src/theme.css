@@ -1,0 +1,14 @@
+@theme {
+    --color-primary: #111111;
+    --color-secondary: #1a1a1a;
+    --color-accent: #1e293b;
+    --color-highlight: #334155;
+    --color-border: #333333;
+    --color-primary-blue: #3a86ff;
+    --color-text-light: #cccccc;
+    --color-dark-bg: #0f172a;
+
+    --background-image-gradient-dark: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    --background-image-gradient-blue: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    --background-image-text-gradient: linear-gradient(to right, #fff, #93c5fd);
+}
