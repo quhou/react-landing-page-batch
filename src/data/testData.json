@@ -1,0 +1,230 @@
+{
+  "language": "en",
+  "title": "WaveSpeed AI - Remove Objects From Photos",
+  "meta": {
+    "description": "Effortlessly remove unwanted objects from your images using advanced AI technology. Ideal for enhancing product visuals and improving e-commerce presentations. Experience the future of photo editing today!",
+    "keywords": "remove objects from photos, object removal AI, photo editing tool, image enhancement, e-commerce product images, clean backgrounds, visual marketing, professional photo edits, WaveSpeed AI, online photo editor, effortless image cleanup"
+  },
+  "header": {
+    "nav": [
+      {
+        "label": "Home",
+        "items": [
+          [
+            "Home",
+            "https://wavespeed.ai/"
+          ]
+        ]
+      },
+      {
+        "label": "AI Tools",
+        "items": [
+          [
+            "AI Tools",
+            "#ai_tools"
+          ]
+        ]
+      },
+      {
+        "label": "Showcase",
+        "items": [
+          [
+            "Showcase",
+            "https://wavespeed.ai/studio/ecommerce/showcase"
+          ]
+        ]
+      }
+    ],
+    "tryText": "Try it now"
+  },
+  "hero": {
+    "heading": "Object Removal Made Easy",
+    "subHeading": "Enhance Images by Removing Unwanted Elements",
+    "description": "Eliminate distractions in your photos with precision. Our AI technology effortlessly removes objects from any image in seconds, giving you clean, professional visuals. Perfect for product photos and marketing materials.",
+    "tryText": "Remove Objects Now",
+    "videoUrl": "https://wavespeed.ai/studio/ecommerce/images/homePage/imageToVideo.mp4"
+  },
+  "compare": {
+    "heading": "WaveSpeed AI Image to Video Generator Solution",
+    "left": {
+      "heading": "Traditional Editing Challenges",
+      "items": [
+        "Time-consuming manual editing (hours per image)",
+        "Requires advanced skills using complex software",
+        "High costs for professional retouching",
+        "Limited flexibility for changes",
+        "Inconsistent results across images"
+      ]
+    },
+    "right": {
+      "heading": "WaveSpeed AI Solution",
+      "items": [
+        "Remove objects in just 1-2 minutes",
+        "No expertise or software needed - Just upload!",
+        "Instant, high-quality object removal",
+        "Unlimited revisions with ease",
+        "Affordable pay-as-you-go model for everyone"
+      ],
+      "tryText": "Try"
+    }
+  },
+  "howItWorks": {
+    "heading": "How It Works",
+    "description": "Achieve stunning edits in 4 simple steps",
+    "steps": [
+      {
+        "number": "1",
+        "title": "Upload Image",
+        "text": "Select the image containing unwanted objects",
+        "color": "#3b82f6",
+        "icon": "BlueStar"
+      },
+      {
+        "number": "2",
+        "title": "Highlight Unwanted Areas",
+        "text": "Mark or describe the areas you want removed (e.g., \"delete background objects\")",
+        "color": "#a855f7",
+        "icon": "PurpleCircle"
+      },
+      {
+        "number": "3",
+        "title": "Let AI Process",
+        "text": "Our AI analyzes the image and removes selected objects seamlessly",
+        "color": "#14b8a6",
+        "icon": "GreenSquares"
+      },
+      {
+        "number": "4",
+        "title": "Download Clean Image",
+        "text": "Receive your edited photo ready for use in minutes",
+        "color": "#fb923c",
+        "icon": "OrangeHex"
+      }
+    ],
+    "generateText": "Remove Unwanted Objects →"
+  },
+  "endlessPossibilities": {
+    "heading": "Limitless Editing Applications",
+    "description": "Enhance your images for any purpose",
+    "items": [
+      "E-commerce product photo enhancement",
+      "Social media posts and promotions",
+      "Real estate listings with clearer visuals",
+      "Artistic compositions minus distractions",
+      "Personal photo edits for keepsakes",
+      "Professional marketing materials",
+      "Event photography cleanup",
+      "Website images with perfect clarity"
+    ]
+  },
+  "successStories": {
+    "heading": "Success Stories of Transformation",
+    "description": "Discover how our tool is revolutionizing image editing",
+    "items": [
+      {
+        "tag": "Fashion Retail",
+        "heading": "E-commerce Clothing Brand",
+        "before": {
+          "label": "Before",
+          "text": "Messy backgrounds"
+        },
+        "after": {
+          "label": "After",
+          "text": "Crisp, clean images"
+        },
+        "value": "95%",
+        "key": "Image Clarity Improvement",
+        "description": "We transformed our product photos by removing clutter. Our conversion rates soared by 30% after enhancing the visuals."
+      },
+      {
+        "tag": "Real Estate",
+        "heading": "Property Listing Enhancements",
+        "before": {
+          "label": "Before",
+          "text": "Distracting elements"
+        },
+        "after": {
+          "label": "After",
+          "text": "Focused presentations"
+        },
+        "value": "97%",
+        "key": "Editing Efficiency Boost",
+        "description": "Our property images now look professional without distractions. Client engagement has significantly increased since using this tool."
+      }
+    ]
+  },
+  "modelComparison": {
+    "heading": "AI Enhancement Comparison",
+    "description": "Select the right option for your edits",
+    "items": [
+      "Basic Edit: Quick removal of simple objects",
+      "Advanced Edit: Detailed retouching for complex scenes",
+      "Bulk Remove: Efficient processing for multiple images",
+      "Smart Fill Technology for natural backgrounds",
+      "Enhanced processing speed for rapid deliveries",
+      "Commercial usage rights included with all edits"
+    ]
+  },
+  "relatedAITools": {
+    "heading": "Explore Related AI Solutions",
+    "description": "Unlock more powerful editing tools"
+  },
+  "faq": {
+    "heading": "Frequently Asked Questions",
+    "description": "Get answers to common queries",
+    "items": [
+      {
+        "question": "How does object removal work?",
+        "answer": "Our AI uses sophisticated algorithms to detects and remove selected objects, automatically filling the background with appropriate imagery to maintain visual appeal."
+      },
+      {
+        "question": "What type of images work best for this feature?",
+        "answer": "Images with good lighting and distinct objects yield the best results. Clean backgrounds enhance the AI's effectiveness, though it can handle complex scenes as well."
+      },
+      {
+        "question": "Can I remove multiple objects from one image?",
+        "answer": "Absolutely! You can mark several areas in a single image for removal, and our AI will process all selections simultaneously for a seamless result."
+      },
+      {
+        "question": "How long does it take to remove objects from an image?",
+        "answer": "Typically, the process is completed in 1-2 minutes, allowing you to quickly obtain the edited image without long wait times."
+      },
+      {
+        "question": "Will I own the rights to edited images?",
+        "answer": "Yes! All edited images come with full commercial rights, allowing you to use them freely for any purpose, including commercial projects."
+      },
+      {
+        "question": "What support is available if I run into issues?",
+        "answer": "Our support team is available via email or live chat, and we also provide comprehensive documentation to guide you through any questions or troubleshooting."
+      },
+      {
+        "question": "Can I revise the edits if I’m not satisfied?",
+        "answer": "Yes! Our model allows for unlimited revisions. If you're not satisfied with an outcome, simply re-upload the image and mark any adjustments needed."
+      },
+      {
+        "question": "What if I want to enhance an image after removing objects?",
+        "answer": "You can use our additional editing tools post-removal for any further enhancements, ensuring your image meets your desired quality and aesthetics."
+      },
+      {
+        "question": "Is there a limit to the number of images I can edit?",
+        "answer": "There are no restrictions on how many images you can edit, allowing for bulk processing and the removal of objects across multiple images in one session."
+      },
+      {
+        "question": "What is the pricing structure for using this service?",
+        "answer": "WaveSpeed utilizes a straightforward pay-as-you-go model with no hidden fees. You pay only for the actual edits you make, with various pricing options available."
+      }
+    ]
+  },
+  "cta": {
+    "heading": "Ready to Revitalize Your Photos?",
+    "description": "Transform images effortlessly with our AI tool today!",
+    "contactUsText": "Contact Us",
+    "tryText": "Remove Objects Now →"
+  },
+  "footer": {
+    "heading": "Transform Your Photos with Ease!",
+    "description": "Experience the power of AI-driven object removal. No sign-up required.",
+    "ctaText": "Start Editing Now",
+    "text": "© 2025 WaveSpeed AI. All rights reserved."
+  }
+}

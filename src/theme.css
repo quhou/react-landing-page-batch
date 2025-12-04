@@ -1,14 +1,101 @@
+@config "../tailwind.config.js";
+
+@import "./reset.css";
+
 @theme {
-    --color-primary: #111111;
+    /* --color-primary: #111111;
     --color-secondary: #1a1a1a;
     --color-accent: #1e293b;
     --color-highlight: #334155;
     --color-border: #333333;
     --color-primary-blue: #3a86ff;
-    --color-text-light: #cccccc;
-    --color-dark-bg: #0f172a;
+    --color-text-light: #cccccc; */
+    /* --color-dark-bg: #0f172a; */
+    --color-dark-bg: black;
 
-    --background-image-gradient-dark: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    /* --background-image-gradient-dark: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
     --background-image-gradient-blue: linear-gradient(135deg, #3b82f6, #1d4ed8);
-    --background-image-text-gradient: linear-gradient(to right, #fff, #93c5fd);
+    --background-image-text-gradient: linear-gradient(to right, #fff, #93c5fd); */
+
+    --font-serif: "__Instrument_Serif_eadfdf", "__Instrument_Serif_Fallback_eadfdf";
+    --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+}
+@font-face {
+    font-family: "__Instrument_Serif_eadfdf";
+    src: url("./assets/heading.woff2");
+}
+.heading-lg {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -.025em;
+}
+
+@media (min-width: 768px) {
+    .heading-lg {
+        font-size: 3rem;
+        line-height: 1;
+    }
+}
+
+@media (min-width: 1024px) {
+    .heading-lg {
+        font-size: 3.75rem;
+        line-height: 1;
+    }
+}
+
+.body-lg {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    line-height: 1.625;
+}
+
+@media (min-width: 768px) {
+    .body-lg {
+        font-size: 1.25rem;
+        line-height: 1.75rem;
+    }
+}
+
+button:hover {
+    text-decoration: none;
+}
+
+
+.btn-premium {
+    border-radius: .75rem;
+    padding: 1rem 2rem;
+    font-weight: 600;
+    --tw-text-opacity: 1;
+    color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    box-shadow: 0 10px 25px -5px rgba(37, 99, 235, .4);
+    transition: all .3s ease;
+}
+
+.text-lg {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+}
+
+
+.section {
+    padding: 5rem 1rem;
+}
+
+@media (min-width: 768px) {
+    .section {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .section {
+        padding-left: 3rem;
+        padding-right: 3rem;
+    }
 }

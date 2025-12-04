@@ -1,120 +1,55 @@
-import { useState } from 'react';
-import { Sparkles, Image as ImageIcon } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
-import { Input } from './ui/input';
-import { Textarea } from './ui/textarea';
-import { Label } from './ui/label';
 import type { PageData } from '@/types';
+import { getTryButtonLink } from '@/lib/utils';
 
-export default function HeroSection({ hero, onProcess }: { hero: PageData["hero"] }) {
-  const [prompt, setPrompt] = useState('');
-  const [selectedFile, setSelectedFile] = useState(null);
-  const [imageUrl, setImageUrl] = useState('');
-  const handleFileChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      setSelectedFile(file);
-      setImageUrl(URL.createObjectURL(file));
-    }
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (onProcess) {
-      onProcess({ prompt, file: selectedFile, imageUrl });
-    }
-  };
+export default function HeroSection({ hero }: { hero: any }) {
 
   return (
-    <section className="bg-hero-gradient py-20 lg:py-24 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/20 to-transparent"></div>
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="max-w-4xl mx-auto text-center mb-16 animate-fade-in">
-          <h1 className="text-4xl lg:text-6xl font-bold mb-6 bg-text-gradient bg-clip-text text-transparent leading-tight">
-            {hero.heading}
-          </h1>
-          <p className="text-xl text-text-light mb-10 max-w-2xl mx-auto">
-            {hero.description}
-          </p>
-        </div>
+    <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-linear-to-b from-[#030033] via-[#030033] to-black pt-20 pb-[120px]">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-blue-600/20 rounded-full blur-[120px] mix-blend-screen"></div>
+        <div className="absolute bottom-0 left-0 w-[800px] h-[600px] bg-purple-600/10 rounded-full blur-[120px] mix-blend-screen"></div>
+      </div>
 
-        <div className="flex flex-col lg:flex-row items-stretch justify-between gap-10 mt-10">
-          {/* Example Section - Left */}
-          <div className="flex-1 min-w-0 animate-slide-up">
-            <Card className="shadow-2xl h-full">
-              <CardHeader>
-                <CardTitle className="text-center">{hero.seeAction.heading}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-2 gap-4">
-                  {hero.seeAction.items.map((item, index) => (
-                    <div className="text-center" key={index}>
-                      <h4 className="text-lg font-semibold mb-2 text-text-light">
-                        {item.title}
-                      </h4>
-                      <div className="aspect-square rounded-xl overflow-hidden border-2 border-primary-gray">
-                        <img
-                          src={item.imageUrl}
-                          alt={item.imageAlt}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                    </div>
-                  ))}
+      <div className="absolute inset-0 opacity-20 bg-[url('/images/noise.png')] pointer-events-none mix-blend-overlay"></div>
 
-                </div>
-              </CardContent>
-            </Card>
+      <div className="container relative z-10 px-4 md:px-0 max-w-[1280px] flex flex-col lg:flex-row items-center gap-8 lg:gap-[32px]">
+        <div className="flex flex-col gap-5 lg:w-[632px] shrink-0 text-center lg:text-left items-center lg:items-start">
+          <div className="flex flex-col text-white w-full">
+            <h1 className="font-serif text-[48px] md:text-[60px] leading-[1.1] tracking-[-1.2px]">
+              {hero.heading}
+            </h1>
+            <h2 className="font-roboto font-bold text-[36px] md:text-[50px] leading-[1.2] tracking-[-1px] mt-2">
+              {hero.subHeading}
+            </h2>
           </div>
 
-          {/* upload Section - Right */}
-          <div className="flex-1 min-w-0 animate-slide-up" style={{ animationDelay: '0.2s' }}>
-            <Card className="shadow-2xl h-full">
-              <CardHeader>
-                <CardTitle className="text-3xl text-center">{hero.removePhoto.heading}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  {/* Prompt Input */}
-                  <div className="space-y-3">
-                    <Label htmlFor="promptInput" className="text-lg font-semibold text-text-light flex items-center">
-                      <Sparkles className="mr-2 text-primary-gray w-5 h-5" />
-                      {hero.removePhoto.prompt.heading}
-                    </Label>
-                    <Textarea
-                      id="promptInput"
-                      value={prompt}
-                      onChange={(e) => setPrompt(e.target.value)}
-                      placeholder={hero.removePhoto.prompt.placeholder}
-                      rows={3}
-                      required
-                    />
-                  </div>
+          <p className="font-sans text-base md:text-[16px] leading-[24px] text-white/90 max-w-[600px]">
+            {hero.description}
+          </p>
 
-                  {/* File removePhoto Input */}
-                  <div className="space-y-3">
-                    <Label htmlFor="fileInput" className="text-lg font-semibold text-text-light flex items-center">
-                      <ImageIcon className="mr-2 text-primary-gray w-5 h-5" />
-                      {hero.removePhoto.upload.heading}
-                    </Label>
-                    <Input
-                      type="file"
-                      id="fileInput"
-                      accept="image/*"
-                      onChange={handleFileChange}
-                      className="file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-primary-gray file:text-white hover:file:bg-gray-600"
-                      required
-                    />
-                  </div>
+          <div className="mt-4 w-[320px]">
+            <Button
+              asChild
+              className="w-full bg-[#1a5ef4] text-white font-semibold text-[16px] leading-6 px-8 py-6 rounded-xl shadow-[0px_10px_25px_-5px_rgba(37,99,235,0.4)] hover:bg-blue-600 transition-colors"
+            >
+              <a href={getTryButtonLink()}>{hero.tryText}</a>
+            </Button>
+          </div>
+        </div>
 
-                  <Button type="submit" className="w-full py-4 rounded-xl font-bold text-lg" size="lg">
-                    <Sparkles className="mr-2 w-5 h-5" />
-                    {hero.removePhoto.processButton}
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
+        <div className="relative w-full lg:w-[616px] lg:h-[439px] shrink-0">
+          <div className="backdrop-blur-[5px] bg-white/70 border border-white/20 rounded-[24px] p-2 w-full h-full flex items-center justify-center">
+            <div className="bg-blue-500/20 rounded-[16px] overflow-hidden w-full h-full relative">
+              <video
+                src={hero.videoUrl}
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover"
+              ></video>
+            </div>
           </div>
         </div>
       </div>

@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import Navigation from '../components/Navigation';
 import HeroSection from '../components/HeroSection';
-import TrustIndicators from '../components/TrustIndicators';
-import ExamplesSection from '../components/ExamplesSection';
-import FeaturesSection from '../components/FeaturesSection';
+import CompareSection from '../components/CompareSection';
 import HowItWorksSection from '../components/HowItWorksSection';
-import TestimonialsSection from '../components/TestimonialsSection';
+import EndlessPossibilitiesSection from '../components/EndlessPossibilitiesSection';
+// import ProTipSection from '../components/ProTipSection';
+import SuccessStoriesSection from '../components/SuccessStoriesSection';
+import ModelComparisonSection from '../components/ModelComparisonSection';
+import RelatedAIToolsSection from '../components/RelatedAIToolsSection';
 import FAQSection from '../components/FAQSection';
 import CTASection from '../components/CTASection';
 import Footer from '../components/Footer';
@@ -13,19 +15,19 @@ import { useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { initialPageData, type PageData } from '@/types';
 // import axios from 'axios';
+import TemplateData from "../data/template.json"
+import TestData from "../data/testData.json"
+import { getKeyword } from '@/lib/utils';
 
 export default function Home() {
-    const [data, setData] = useState<PageData>(initialPageData); // 初始为 null，而不是 []
+    const [data, setData] = useState<any>(initialPageData); // 初始为 null，而不是 []
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-
-    const params = useParams();
-    const path = params["*"]; // 捕获 feature/后的所有内容
-
+    const keyword = getKeyword();
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const res = await fetch(`http://3.20.200.190:8000/api/feature/${path}`);
+                const res = await fetch(`http://3.20.200.190:8000/api/feature/${keyword}`);
                 if (!res.ok) throw new Error("Network error");
                 const json = await res.json();
                 setData(json);
@@ -34,12 +36,13 @@ export default function Home() {
                 setError(err.message);
             } finally {
                 setLoading(false);
-                console.log(data)
             }
         };
 
-        fetchData();
-    }, [path]);
+        fetchData()
+        // setData(TestData);
+        // setLoading(false);
+    }, [keyword]);
 
 
     // 示例：从Django API获取数据
@@ -85,9 +88,8 @@ export default function Home() {
         return (
             <>
                 <Helmet>
-                    <title>WaveSpeed - 加载中...</title>
+                    <title>WaveSpeed - loading...</title>
                 </Helmet>
-                <div className="text-white p-4">加载中...</div>
             </>
         );
     }
@@ -95,9 +97,9 @@ export default function Home() {
         return (
             <>
                 <Helmet>
-                    <title>WaveSpeed - 加载失败</title>
+                    <title>WaveSpeed - loading error</title>
                 </Helmet>
-                <div className="text-red-500 p-4">请求失败：{error}</div>
+                <div className="text-red-500 p-4 flex w-full h-full justify-center items-center">404 This page could not be found.</div>
             </>
         );
     }
@@ -105,21 +107,30 @@ export default function Home() {
         <>
             <Helmet>
                 <title>WaveSpeed - {data.title} </title>
+                <meta name="keywords" content={data.meta.keywords}></meta>
+                <meta name="description" content={data.meta.description}></meta>
+                <meta name="robots" content="index, follow"></meta>
+                <meta name="googlebot" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"></meta>
+                <meta property="og:title" content={data.title}></meta>
+                <meta property="og:description" content={data.meta.description}></meta>
+                <meta property="og:site_name" content={data.title}></meta>
+                <meta property="og:type" content="website"></meta>
+                <meta name="twitter:card" content="summary_large_image"></meta>
+                <meta name="twitter:title" content={data.title}></meta>
+                <meta name="twitter:description" content={data.meta.description}></meta>
             </Helmet>
-            <div className="min-h-screen">
-                <Navigation nav={data.nav} />
-                <main id="main-content">
-                    <HeroSection hero={data.hero} onProcess={handleProcess} />
-                    <TrustIndicators indicators={data.trustIndicators} />
-                    <ExamplesSection examples={data.examples} />
-                    <FeaturesSection features={data.features} />
-                    <HowItWorksSection howItWorks={data.howItWorks} />
-                    <TestimonialsSection testimonials={data.testimonial} />
-                    <FAQSection faq={data.faq} />
-                    <CTASection cta={data.footer} />
-                </main>
-                <Footer footer={data.footer} />
-            </div>
+            <Navigation header={data.header} />
+            <HeroSection hero={data.hero} />
+            <CompareSection compare={data.compare} />
+            <HowItWorksSection howItWorks={data.howItWorks} />
+            <EndlessPossibilitiesSection endlessPossibilities={data.endlessPossibilities} />
+            {/* <ProTipSection proTip={data.proTip} /> */}
+            <SuccessStoriesSection successStories={data.successStories} />
+            <ModelComparisonSection modelComparison={data.modelComparison} />
+            <RelatedAIToolsSection relatedAITools={data.relatedAITools} />
+            <FAQSection faq={data.faq} />
+            <CTASection cta={data.cta} />
+            <Footer footer={data.footer} />
         </>
     );
 }

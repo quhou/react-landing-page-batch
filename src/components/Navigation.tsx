@@ -1,102 +1,142 @@
-import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
-import { Button } from './ui/button';
-import { Separator } from './ui/separator';
+"use client";
 
-export default function Navigation({ nav }) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { ChevronDown } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import type { PageData } from "@/types";
+import { getTryButtonLink } from '@/lib/utils';
 
-  const scrollToSection = (id) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-    setMobileMenuOpen(false);
-  };
+export default function Header({ header }: { header: any }) {
+  document.querySelectorAll('a[href*="#"]').forEach((item: Element) => {
+    item.addEventListener("click", (e: Event) => {
+      e.preventDefault(); // 阻止默认跳转
 
+      const hash = item.getAttribute("href")!.split("#")[1];
+      console.log(hash)
+      const el = document.getElementById(hash);
+      if (el) {
+        el.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
+
+      history.pushState(null, "", "#" + hash);
+    })
+  })
+  const [isActive, setIsActive] = useState(false)
+  addEventListener("scroll", () => {
+    setIsActive(window.scrollY > 10)
+  })
   return (
-    <nav className="bg-primary/95 backdrop-blur-sm border-b border-border sticky top-0 z-50 py-4 transition-all duration-300">
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between">
-          <a href="https://wavespeed.ai/" className="flex items-center" aria-label="WaveSpeed Home">
-            <img
-              src="https://d1q70pf5vjeyhc.wavespeed.ai/media/images/1753687853790377214_jkvrokhe.png"
-              alt="WaveSpeed AI Logo"
-              className="wavespeed-logo"
-            />
-          </a>
+    <header className={`fixed inset-x-0 top-0 z-50 border-b ${isActive ? 'border-white/10 bg-black/50 backdrop-blur-lg' : 'border-transparent bg-transparent'} transition-all duration-300`}>
+      <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center justify-between gap-6 px-6 sm:px-8 lg:px-10">
 
-          <div className="hidden md:flex items-center space-x-8">
-            <Button
-              variant="ghost"
-              onClick={() => scrollToSection('features')}
-              className="text-text-light hover:text-white"
-            >
-              {nav.features}
-            </Button>
-            <Button
-              variant="ghost"
-              onClick={() => scrollToSection('how-it-works')}
-              className="text-text-light hover:text-white"
-            >
-              {nav.howItWorks}
-            </Button>
-            <Button
-              variant="ghost"
-              onClick={() => scrollToSection('examples')}
-              className="text-text-light hover:text-white"
-            >
-              {nav.examples}
-            </Button>
-          </div>
+        {/* Logo */}
+        <Link to="https://wavespeed.ai/studio/ecommerce" className="flex items-center">
+          <img
+            src="https://wavespeed.ai/studio/ecommerce/images/homePage/logo.png"
+            alt="WaveSpeedAI"
+            width={104}
+            height={20}
+            className="h-5 w-auto"
+          />
+        </Link>
 
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden text-text-light hover:text-white"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle mobile menu"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </Button>
+        {/* Desktop Navigation */}
+        <nav className="hidden justify-end items-center flex-1 gap-1 lg:flex">
+          {
+            header.nav.map((item, i: number) => {
+
+              if (item.items.length == 1 && item.items[0][0] == item.label) {
+                return (
+                  <NavItem key={i} label={item.label} to={item.items[0][1]} />
+                )
+              }
+              return <NavDropdown
+                key={i}
+                label={item.label}
+                to={item.items[0][1]}
+                items={item.items}
+              />
+
+            })
+          }
+        </nav>
+
+        {/* Right Buttons */}
+        <div className="hidden items-center gap-3 lg:flex">
+          <Link to={getTryButtonLink()}>
+            <Button
+              variant="outline"
+              className="cursor-pointer border-white/40 text-white hover:border-white hover:bg-white/10 px-7"
+            >
+              {header.tryText}
+            </Button>
+          </Link>
         </div>
 
-        {mobileMenuOpen && (
-          <div className="md:hidden mt-4 py-4">
-            <Separator className="mb-4" />
-            <div className="flex flex-col space-y-4">
-              <Button
-                variant="ghost"
-                onClick={() => scrollToSection('features')}
-                className="text-text-light hover:text-white justify-start"
-              >
-                {nav.features}
-              </Button>
-              <Button
-                variant="ghost"
-                onClick={() => scrollToSection('how-it-works')}
-                className="text-text-light hover:text-white justify-start"
-              >
-                {nav.howItWorks}
-              </Button>
-              <Button
-                variant="ghost"
-                onClick={() => scrollToSection('examples')}
-                className="text-text-light hover:text-white justify-start"
-              >
-                {nav.examples}
-              </Button>
-              <Button
-                onClick={() => scrollToSection('upload')}
-                className="w-full"
-              >
-                {nav.tryNow}
-              </Button>
-            </div>
-          </div>
-        )}
       </div>
-    </nav>
+    </header>
   );
 }
 
+/* --- Navigation Item (no dropdown) --- */
+function NavItem({ label, to }) {
+  return (
+    <Link
+      to={to}
+      className="flex items-center gap-2 rounded-2xl px-4 py-2 text-sm font-medium text-white/70 transition-colors duration-200 hover:bg-white/10 hover:text-white"
+    >
+      {label}
+    </Link>
+  );
+}
+
+/* --- Dropdown Menu --- */
+function NavDropdown({ label, to, items }) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
+      <Link
+        to={to}
+        className="flex items-center gap-2 rounded-2xl px-4 py-2 text-sm font-medium text-white/70 transition-colors duration-200 hover:bg-white/10 hover:text-white"
+      >
+        {label}
+        <ChevronDown
+          className={`h-4 w-4 text-white/50 transition-transform duration-200 ${open ? "rotate-180" : ""
+            }`}
+        />
+      </Link>
+
+      {/* Dropdown Panel */}
+      <div
+        className={`absolute left-0 top-full z-40 pt-3 transition-all duration-200 ${open
+          ? "visible opacity-100 translate-y-0"
+          : "invisible opacity-0 -translate-y-1"
+          }`}
+      >
+        <div className="h-2 -mt-2"></div>
+        <div className="min-w-[240px] rounded-2xl border border-white/10 bg-black/90 p-3 shadow-[0_30px_60px_-35px_rgba(15,23,42,0.75)] backdrop-blur-xl">
+          <div className="space-y-1">
+            {items.map(([title, url], idx) => (
+              <Link
+                key={idx}
+                to={url}
+                className="flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm text-white/70 transition duration-200 hover:bg-white/10 hover:text-white"
+              >
+                <span className="font-medium">{title}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

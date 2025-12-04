@@ -1,0 +1,317 @@
+[
+    {
+        "remove_objects_from_photos": "/feature/remove_objects_from_photos"
+    },
+    {
+        "ai_image_generator": "/feature/ai_image_generator"
+    },
+    {
+        "background_remover": "/feature/background_remover"
+    },
+    {
+        "meme_generator": "/feature/meme_generator"
+    },
+    {
+        "ai_video_generator": "/feature/ai_video_generator"
+    },
+    {
+        "gif_maker": "/feature/gif_maker"
+    },
+    {
+        "ai_face_swap": "/feature/ai_face_swap"
+    },
+    {
+        "ai_logo_generator": "/feature/ai_logo_generator"
+    },
+    {
+        "ai_art_generator": "/feature/ai_art_generator"
+    },
+    {
+        "watermark_remover": "/feature/watermark_remover"
+    },
+    {
+        "video_compressor": "/feature/video_compressor"
+    },
+    {
+        "image_to_text": "/feature/image_to_text"
+    },
+    {
+        "screen_recorder": "/feature/screen_recorder"
+    },
+    {
+        "collage_maker": "/feature/collage_maker"
+    },
+    {
+        "ai_headshot_generator": "/feature/ai_headshot_generator"
+    },
+    {
+        "rotoscoping": "/feature/rotoscoping"
+    },
+    {
+        "ai_image_enhancer": "/feature/ai_image_enhancer"
+    },
+    {
+        "ai_image_upscaling": "/feature/ai_image_upscaling"
+    },
+    {
+        "video_converter": "/feature/video_converter"
+    },
+    {
+        "ai_background_remover": "/feature/ai_background_remover"
+    },
+    {
+        "video_trimmer": "/feature/video_trimmer"
+    },
+    {
+        "ai_image_to_video": "/feature/ai_image_to_video"
+    },
+    {
+        "ai_video_face_swap": "/feature/ai_video_face_swap"
+    },
+    {
+        "ai_anime_generator": "/feature/ai_anime_generator"
+    },
+    {
+        "ai_background_generator": "/feature/ai_background_generator"
+    },
+    {
+        "ai_video_enhancer": "/feature/ai_video_enhancer"
+    },
+    {
+        "green_screen_remover": "/feature/green_screen_remover"
+    },
+    {
+        "ai_cartoonizer": "/feature/ai_cartoonizer"
+    },
+    {
+        "ai_portrait_generator": "/feature/ai_portrait_generator"
+    },
+    {
+        "ai_eraser": "/feature/ai_eraser"
+    },
+    {
+        "ai_object_removal": "/feature/ai_object_removal"
+    },
+    {
+        "ai_image_sharpening": "/feature/ai_image_sharpening"
+    },
+    {
+        "ai_lip_sync": "/feature/ai_lip_sync"
+    },
+    {
+        "ai_color_palette_generator": "/feature/ai_color_palette_generator"
+    },
+    {
+        "background_noise_remover": "/feature/background_noise_remover"
+    },
+    {
+        "audio_muting": "/feature/audio_muting"
+    },
+    {
+        "video_splitter": "/feature/video_splitter"
+    },
+    {
+        "ai_video_upscaling": "/feature/ai_video_upscaling"
+    },
+    {
+        "audio_ducking": "/feature/audio_ducking"
+    },
+    {
+        "motion_tracking": "/feature/motion_tracking"
+    },
+    {
+        "ai_interior_design_generator": "/feature/ai_interior_design_generator"
+    },
+    {
+        "ai_video_summary": "/feature/ai_video_summary"
+    },
+    {
+        "video_joiner": "/feature/video_joiner"
+    },
+    {
+        "auto_subtitle_generator": "/feature/auto_subtitle_generator"
+    },
+    {
+        "ai_style_transfer": "/feature/ai_style_transfer"
+    },
+    {
+        "ai_avatar_video": "/feature/ai_avatar_video"
+    },
+    {
+        "ai_outpainting": "/feature/ai_outpainting"
+    },
+    {
+        "ai_inpainting": "/feature/ai_inpainting"
+    },
+    {
+        "ai_pattern_generator": "/feature/ai_pattern_generator"
+    },
+    {
+        "ai_old_photo_restoration": "/feature/ai_old_photo_restoration"
+    },
+    {
+        "ai_script_to_video": "/feature/ai_script_to_video"
+    },
+    {
+        "ai_video_stabilization": "/feature/ai_video_stabilization"
+    },
+    {
+        "ai_sketch_to_image": "/feature/ai_sketch_to_image"
+    },
+    {
+        "ai_talking_head": "/feature/ai_talking_head"
+    },
+    {
+        "ai_content_moderation": "/feature/ai_content_moderation"
+    },
+    {
+        "transition_effects": "/feature/transition_effects"
+    },
+    {
+        "ai_video_analytics": "/feature/ai_video_analytics"
+    },
+    {
+        "ai_image_deblurring": "/feature/ai_image_deblurring"
+    },
+    {
+        "ai_image_captioning": "/feature/ai_image_captioning"
+    },
+    {
+        "ai_video_captioning": "/feature/ai_video_captioning"
+    },
+    {
+        "ai_product_photo_generator": "/feature/ai_product_photo_generator"
+    },
+    {
+        "voiceover_recording": "/feature/voiceover_recording"
+    },
+    {
+        "ai_3d_video_generator": "/feature/ai_3d_video_generator"
+    },
+    {
+        "ai_skin_retouching": "/feature/ai_skin_retouching"
+    },
+    {
+        "ai_text_extraction": "/feature/ai_text_extraction"
+    },
+    {
+        "ai_animated_avatar": "/feature/ai_animated_avatar"
+    },
+    {
+        "ai_shadow_generator": "/feature/ai_shadow_generator"
+    },
+    {
+        "ai_noise_generator": "/feature/ai_noise_generator"
+    },
+    {
+        "batch_image_processing": "/feature/batch_image_processing"
+    },
+    {
+        "ai_human_video": "/feature/ai_human_video"
+    },
+    {
+        "ai_face_restoration": "/feature/ai_face_restoration"
+    },
+    {
+        "ai_face_enhancement": "/feature/ai_face_enhancement"
+    },
+    {
+        "ai_fractal_generator": "/feature/ai_fractal_generator"
+    },
+    {
+        "ai_car_model_generator": "/feature/ai_car_model_generator"
+    },
+    {
+        "burning_subtitles": "/feature/burning_subtitles"
+    },
+    {
+        "ai_fashion_video_generator": "/feature/ai_fashion_video_generator"
+    },
+    {
+        "ai_pose_transfer": "/feature/ai_pose_transfer"
+    },
+    {
+        "ai_parallax_effect": "/feature/ai_parallax_effect"
+    },
+    {
+        "ai_reflection_generator": "/feature/ai_reflection_generator"
+    },
+    {
+        "ai_auto_tagging": "/feature/ai_auto_tagging"
+    },
+    {
+        "ai_dance_generation": "/feature/ai_dance_generation"
+    },
+    {
+        "ai_deep_dream_generator": "/feature/ai_deep_dream_generator"
+    },
+    {
+        "ai_reverse_video": "/feature/ai_reverse_video"
+    },
+    {
+        "ai_background_changer_for_video": "/feature/ai_background_changer_for_video"
+    },
+    {
+        "ai_object_removal_from_video": "/feature/ai_object_removal_from_video"
+    },
+    {
+        "ai_bokeh_generator": "/feature/ai_bokeh_generator"
+    },
+    {
+        "ai_lens_correction": "/feature/ai_lens_correction"
+    },
+    {
+        "ai_perspective_correction": "/feature/ai_perspective_correction"
+    },
+    {
+        "ai_silence_remover": "/feature/ai_silence_remover"
+    },
+    {
+        "ai_gesture_generation": "/feature/ai_gesture_generation"
+    },
+    {
+        "ai_eye_enhancement": "/feature/ai_eye_enhancement"
+    },
+    {
+        "ai_expression_transfer": "/feature/ai_expression_transfer"
+    },
+    {
+        "ai_body_reshaping": "/feature/ai_body_reshaping"
+    },
+    {
+        "ai_hdr_effect": "/feature/ai_hdr_effect"
+    },
+    {
+        "ai_night_mode_enhancement": "/feature/ai_night_mode_enhancement"
+    },
+    {
+        "ai_frame_rate_conversion": "/feature/ai_frame_rate_conversion"
+    },
+    {
+        "ai_slow_zoom_effect": "/feature/ai_slow_zoom_effect"
+    },
+    {
+        "ai_ken_burns_effect": "/feature/ai_ken_burns_effect"
+    },
+    {
+        "ai_boomerang_effect": "/feature/ai_boomerang_effect"
+    },
+    {
+        "ai_visual_question_answering": "/feature/ai_visual_question_answering"
+    },
+    {
+        "ai_video_anomaly_detection": "/feature/ai_video_anomaly_detection"
+    },
+    {
+        "ai_video_chapter_generator": "/feature/ai_video_chapter_generator"
+    },
+    {
+        "ai_highlight_detector": "/feature/ai_highlight_detector"
+    },
+    {
+        "ai_filler_word_remover": "/feature/ai_filler_word_remover"
+    },
+    {
+        "ai_voice_cloning_for_video": "/feature/ai_voice_cloning_for_video"
+    }
+]
