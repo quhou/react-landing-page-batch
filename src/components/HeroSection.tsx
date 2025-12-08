@@ -13,10 +13,10 @@ export default function HeroSection({ hero }: { hero: any }) {
 
       <div className="absolute inset-0 opacity-20 bg-[url('/images/noise.png')] pointer-events-none mix-blend-overlay"></div>
 
-      <div className="container relative z-10 px-4 md:px-0 max-w-[1280px] flex flex-col lg:flex-row items-center gap-8 lg:gap-[32px]">
-        <div className="flex flex-col gap-5 lg:w-[632px] shrink-0 text-center lg:text-left items-center lg:items-start">
+      <div className="container relative z-10 px-4 md:px-0 max-w-8xl flex flex-col lg:flex-row items-center gap-8 lg:gap-[32px]">
+        <div className="flex flex-col gap-5 flex-1 shrink-0 text-center lg:text-left items-center lg:items-start">
           <div className="flex flex-col text-white w-full">
-            <h1 className="font-serif text-[48px] md:text-[60px] leading-[1.1] tracking-[-1.2px]">
+            <h1 className="font-serif w-full text-[48px] md:text-[60px] leading-[1.1] tracking-[-1.2px]">
               {hero.heading}
             </h1>
             <h2 className="font-roboto font-bold text-[36px] md:text-[50px] leading-[1.2] tracking-[-1px] mt-2">
@@ -24,7 +24,7 @@ export default function HeroSection({ hero }: { hero: any }) {
             </h2>
           </div>
 
-          <p className="font-sans text-base md:text-[16px] leading-[24px] text-white/90 max-w-[600px]">
+          <p className="font-sans text-base md:text-[16px] leading-[24px] text-white/90 max-w-[800px]">
             {hero.description}
           </p>
 
