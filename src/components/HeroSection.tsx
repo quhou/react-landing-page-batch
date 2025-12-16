@@ -1,9 +1,10 @@
 import { Button } from './ui/button';
 import type { PageData } from '@/types';
-import { getTryButtonLink } from '@/lib/utils';
+import { BASE_IMAGE_URL, getOriginKeyword, getTryButtonLink } from '@/lib/utils';
 
 export default function HeroSection({ hero }: { hero: any }) {
-
+  const originKeyword = getOriginKeyword()
+  const image_url = `${BASE_IMAGE_URL}/${originKeyword}.png`
   return (
     <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-linear-to-b from-[#030033] via-[#030033] to-black pt-20 pb-[120px]">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -41,14 +42,15 @@ export default function HeroSection({ hero }: { hero: any }) {
         <div className="relative w-full lg:w-[616px] lg:h-[439px] shrink-0">
           <div className="backdrop-blur-[5px] bg-white/70 border border-white/20 rounded-[24px] p-2 w-full h-full flex items-center justify-center">
             <div className="bg-blue-500/20 rounded-[16px] overflow-hidden w-full h-full relative">
-              <video
+              {/* <video
                 src={hero.videoUrl}
                 autoPlay
                 loop
                 muted
                 playsInline
                 className="w-full h-full object-cover"
-              ></video>
+              ></video> */}
+              <img src={image_url} alt="" className="w-full h-full object-cover"/>
             </div>
           </div>
         </div>

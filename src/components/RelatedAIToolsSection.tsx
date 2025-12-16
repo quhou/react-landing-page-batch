@@ -1,22 +1,66 @@
 import { Button } from "@/components/ui/button"
 import { ChevronDown, ChevronUp } from "lucide-react";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-import { snakeToPascal } from "@/lib/utils";
+import { detectLanguage, getCurLang, getLinksWithLang, kebeToPascal, snakeToPascal, toLowerKebe } from "@/lib/utils";
 import KeyWordLink from "../data/keywordLink.json"
 
+import keyword from "../data/keyword.json"
 
 
-export default function RelatedAITools({ relatedAITools }: { relatedAITools: any }) {
-  const initShowKeyword = KeyWordLink.slice(0, 30)
-  const [showKeyword, setShowKeyword] = useState<any>(initShowKeyword)
+const languages = {
+  "en": "English",
+  "fr": "French",
+  "es": "Spanish",
+  "pt": "Portuguese",
+  "zh": "Simplified Chinese",
+  "ru": "Russian",
+  "de": "German",
+  "ar": "Arabic",
+  "ko": "Korean",
+  "jp": "Japanese",
+}
+
+
+export default function RelatedAITools({ relatedAITools, data }: { relatedAITools: any, data: any }) {
+  const initLang = getCurLang()
+
+  const [partShowKeyword, setPartShowKeyword] = useState<any>([])
+  const [allKeyword, setAllShowKeyword] = useState<any>([])
+  const [showKeyword, setShowShowKeyword] = useState<any>([])
+
   const [isExpend, setIsExpend] = useState(false)
+  const [curLang, setCurLang] = useState(initLang)
+
+  useEffect(() => {
+    const links: any[] = getLinksWithLang(data, initLang)
+    const part = links.slice(0, 30)
+    setPartShowKeyword(part)
+    setAllShowKeyword(links)
+    setShowShowKeyword(part)
+  }, []);
 
   function toggleExpend() {
     const _is_expend = !isExpend
     setIsExpend(_is_expend)
-    setShowKeyword(_is_expend ? KeyWordLink : initShowKeyword)
+    setShowShowKeyword(_is_expend ? allKeyword : partShowKeyword)
+  }
+
+  function switchLanauge(lang: string) {
+    setCurLang(lang)
+    console.log("curLang: ", lang)
+    updateLang(lang)
+  }
+
+  function updateLang(lang: string) {
+    const links: any[] = getLinksWithLang(data, lang)
+    console.log("curLinks: ", links.length)
+    const part = links.slice(0, 30)
+    setPartShowKeyword(part)
+    setAllShowKeyword(links)
+    setIsExpend(false)
+    setShowShowKeyword(part)
   }
 
   return (
@@ -24,22 +68,37 @@ export default function RelatedAITools({ relatedAITools }: { relatedAITools: any
       <div className="max-w-7xl mx-auto">
         {/* Title */}
         <div className="text-center mb-12">
-          <h2 className="heading-lg mb-4 text-white">Related AI Tools</h2>
+          <h2 className="heading-lg mb-4 text-white">{relatedAITools.heading}</h2>
           <p className="body-lg text-gray-400">
-            Explore more powerful AI tools for e-commerce
+            {relatedAITools.description}
           </p>
         </div>
-
+        {/* TapBar */}
+        <div className="flex flex-wrap justify-center gap-3">
+          {Object.keys(languages).map((lang, index) => (
+            <Button
+              onClick={switchLanauge.bind(null, lang)}
+              key={index}
+              className={
+                `
+                ${curLang === lang ? 'border-blue-500 text-blue-400' : 'border-gray-800 text-gray-300'} cursor-pointer p-6 bg-[#111111] border  rounded-xl text-sm font-medium  hover:border-blue-500 hover:text-blue-400 transition-all
+              `}
+            >
+              {languages[lang]}
+            </Button>
+          ))}
+        </div>
+        <hr className="m-6 w-full h-[3px] bg-accent" />
         {/* Tool Buttons */}
         <div className="flex flex-wrap justify-center gap-3">
-          {showKeyword.map((item, index) => (
+          {showKeyword.map((item, index: number) => (
             <Button
               key={index}
               asChild
               className="
                p-6 bg-[#111111] border border-gray-800 rounded-full text-sm font-medium text-gray-300 hover:border-blue-500 hover:text-blue-400 transition-all"
             >
-              <a href={Object.values(item)[0]}>{snakeToPascal(Object.keys(item)[0])}</a>
+              <a href={`/feature/${item}`}>{kebeToPascal(item)}</a>
             </Button>
           ))}
         </div>

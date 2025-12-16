@@ -1,47 +1,17 @@
 [
-    {
-        "AI Object Removal": "Object Removal"
-    },
-    {
-        "Background Remover": "Background Removal"
-    },
-    {
-        "Watermark Remover": "Watermark Removal"
-    },
-    {
-        "AI Image Upscaling": "HD Upscale"
-    },
-    {
-        "AI Eraser": "Eraser Tool"
-    },
-    {
-        "AI Pattern Generator": "Pattern Repair"
-    },
-    {
-        "AI Face Enhancement": "Face Retouch"
-    },
-    {
-        "ai image to video": "Image to Video"
-    },
-    {
-        "AI Face Swap": "Model Replacement"
-    },
-    {
-        "AI Animated Avatar": "Single Avatar"
-    },
-    {
-        "AI Avatar Video": "Multi Avatar"
-    },
-    {
-        "AI Avatar Video": "Video Avatar"
-    },
-    {
-        "AI Skin Retouching": "Smart Retouch"
-    },
-    {
-        "AI Outpainting": "Smart Expand"
-    },
-    {
-        "AI Color Palette Generator": "Color Change"
-    }
+    "AI Object Removal",
+    "Background Remover",
+    "Watermark Remover",
+    "AI Image Upscaling",
+    "AI Eraser",
+    "AI Pattern Generator",
+    "AI Face Enhancement",
+    "ai image to video",
+    "AI Face Swap",
+    "AI Animated Avatar",
+    "AI Avatar Video",
+    "AI Avatar Video",
+    "AI Skin Retouching",
+    "AI Outpainting",
+    "AI Color Palette Generator"
 ]

@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils"
 import { getTryButtonLink } from '@/lib/utils';
 
 export default function HowItWorksSection({ howItWorks }: { howItWorks: any }) {
+  console.log(howItWorks)
   return (
     <section
       id="how-it-works"

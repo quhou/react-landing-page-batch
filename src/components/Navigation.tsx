@@ -7,10 +7,39 @@ import { Button } from "@/components/ui/button";
 import type { PageData } from "@/types";
 import { getTryButtonLink } from '@/lib/utils';
 
+const nav = [
+  {
+    "label": "Home",
+    "items": [
+      [
+        "Home",
+        "https://wavespeed.ai/"
+      ]
+    ]
+  },
+  {
+    "label": "AI Tools",
+    "items": [
+      [
+        "AI Tools",
+        "#ai_tools"
+      ]
+    ]
+  },
+  {
+    "label": "Showcase",
+    "items": [
+      [
+        "Showcase",
+        "https://wavespeed.ai/studio/ecommerce/showcase"
+      ]
+    ]
+  }
+]
 export default function Header({ header }: { header: any }) {
   document.querySelectorAll('a[href*="#"]').forEach((item: Element) => {
     item.addEventListener("click", (e: Event) => {
-      e.preventDefault(); // 阻止默认跳转
+      // e.preventDefault(); // 阻止默认跳转
 
       const hash = item.getAttribute("href")!.split("#")[1];
       console.log(hash)
@@ -18,7 +47,6 @@ export default function Header({ header }: { header: any }) {
       if (el) {
         el.scrollIntoView({
           behavior: "smooth",
-          block: "start"
         });
       }
 
@@ -47,20 +75,11 @@ export default function Header({ header }: { header: any }) {
         {/* Desktop Navigation */}
         <nav className="hidden justify-end items-center flex-1 gap-1 lg:flex">
           {
-            header.nav.map((item, i: number) => {
+           header.nav.map((item: any, i: number) => {
 
-              if (item.items.length == 1 && item.items[0][0] == item.label) {
-                return (
-                  <NavItem key={i} label={item.label} to={item.items[0][1]} />
-                )
-              }
-              return <NavDropdown
-                key={i}
-                label={item.label}
-                to={item.items[0][1]}
-                items={item.items}
-              />
-
+              return (
+                <NavItem key={i} label={item.label} to={item.items[0][1]} />
+              )
             })
           }
         </nav>

@@ -11,35 +11,50 @@ import RelatedAIToolsSection from '../components/RelatedAIToolsSection';
 import FAQSection from '../components/FAQSection';
 import CTASection from '../components/CTASection';
 import Footer from '../components/Footer';
-import { useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { initialPageData, type PageData } from '@/types';
 // import axios from 'axios';
-import TemplateData from "../data/template.json"
-import TestData from "../data/testData.json"
-import { getKeyword } from '@/lib/utils';
+import { BASE_URL, getKeyword, setUtilsAllKeywordData } from '@/lib/utils';
 
 export default function Home() {
+    const [keywordData, setKeywordData] = useState<any>([]); // 初始为 null，而不是 []
     const [data, setData] = useState<any>(initialPageData); // 初始为 null，而不是 []
     const [loading, setLoading] = useState(true);
+    const [keywordLoading, setKeywordLoading] = useState(true);
     const [error, setError] = useState(null);
     const keyword = getKeyword();
+
+    const fetchKeywordData = async () => {
+        try {
+            const res = await fetch(`${BASE_URL}/api/keyword_map`);
+            if (!res.ok) throw new Error("Network error");
+            const json = await res.json();
+            setKeywordData(json);
+            setUtilsAllKeywordData(json)
+        } catch (err: any) {
+            setError(err.message);
+            console.error(err)
+        } finally {
+            setKeywordLoading(false);
+        }
+    };
+    const fetchPageData = async () => {
+        try {
+            const res = await fetch(`${BASE_URL}/api/feature/${keyword}`);
+            if (!res.ok) throw new Error("Network error");
+            const json = await res.json();
+            setData(json);
+            console.log(json)
+        } catch (err: any) {
+            setError(err.message);
+            console.error(err)
+        } finally {
+            setLoading(false);
+        }
+    };
     useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const res = await fetch(`http://3.20.200.190:8000/api/feature/${keyword}`);
-                if (!res.ok) throw new Error("Network error");
-                const json = await res.json();
-                setData(json);
-
-            } catch (err: any) {
-                setError(err.message);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchData()
+        fetchKeywordData()
+        fetchPageData()
         // setData(TestData);
         // setLoading(false);
     }, [keyword]);
@@ -84,7 +99,7 @@ export default function Home() {
         // }
     };
 
-    if (loading) {
+    if (loading || keywordLoading) {
         return (
             <>
                 <Helmet>
@@ -122,12 +137,12 @@ export default function Home() {
             <Navigation header={data.header} />
             <HeroSection hero={data.hero} />
             <CompareSection compare={data.compare} />
-            <HowItWorksSection howItWorks={data.howItWorks} />
-            <EndlessPossibilitiesSection endlessPossibilities={data.endlessPossibilities} />
+            <HowItWorksSection howItWorks={data.howItWorks || data.compare.howItWorks} />
+            <EndlessPossibilitiesSection endlessPossibilities={data.endlessPossibilities || data.compare.endlessPossibilities} />
             {/* <ProTipSection proTip={data.proTip} /> */}
-            <SuccessStoriesSection successStories={data.successStories} />
+            <SuccessStoriesSection successStories={data.successStories || data.compare.successStories} />
             <ModelComparisonSection modelComparison={data.modelComparison} />
-            <RelatedAIToolsSection relatedAITools={data.relatedAITools} />
+            <RelatedAIToolsSection relatedAITools={data.relatedAITools} data={keywordData} />
             <FAQSection faq={data.faq} />
             <CTASection cta={data.cta} />
             <Footer footer={data.footer} />
