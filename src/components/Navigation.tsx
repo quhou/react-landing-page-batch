@@ -1,11 +1,20 @@
 "use client";
 
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import type { PageData } from "@/types";
-import { getTryButtonLink } from '@/lib/utils';
+import { getCurLang, getCurTranslatedLinkWithSelectLang, getKeyword, getOriginKeyword, getTryButtonLink, LANGUAGES } from '@/lib/utils';
 
 const nav = [
   {
@@ -37,6 +46,7 @@ const nav = [
   }
 ]
 export default function Header({ header }: { header: any }) {
+  const originKeyword: string = getOriginKeyword()
   document.querySelectorAll('a[href*="#"]').forEach((item: Element) => {
     item.addEventListener("click", (e: Event) => {
       // e.preventDefault(); // 阻止默认跳转
@@ -53,10 +63,18 @@ export default function Header({ header }: { header: any }) {
       history.pushState(null, "", "#" + hash);
     })
   })
+  const initLang = getCurLang()
+
   const [isActive, setIsActive] = useState(false)
+  const [lang, setLang] = useState(initLang)
   addEventListener("scroll", () => {
     setIsActive(window.scrollY > 10)
   })
+  function selectLang(lang: string) {
+    // location.href = '/feature/'
+    const translatedLink = getCurTranslatedLinkWithSelectLang(originKeyword, lang)
+    location.href = `/feature/${translatedLink}`
+  }
   return (
     <header className={`fixed inset-x-0 top-0 z-50 border-b ${isActive ? 'border-white/10 bg-black/50 backdrop-blur-lg' : 'border-transparent bg-transparent'} transition-all duration-300`}>
       <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center justify-between gap-6 px-6 sm:px-8 lg:px-10">
@@ -74,8 +92,24 @@ export default function Header({ header }: { header: any }) {
 
         {/* Desktop Navigation */}
         <nav className="hidden justify-end items-center flex-1 gap-1 lg:flex">
+          <Select onValueChange={selectLang} defaultValue={lang}>
+            <SelectTrigger
+              /* 这里的样式完全还原你提供的 HTML class */
+              className=" h-9 w-fix border-none bg-transparent px-3 py-2 text-sm text-white/70 hover:text-white focus:ring-0 focus:ring-offset-0 focus-visible:outline-none [&>span]:line-clamp-1"
+            >
+              <SelectValue placeholder="en" />
+            </SelectTrigger>
+
+            <SelectContent className="min-h-20 translate-y-12 border-white/10 bg-black/90 text-white backdrop-blur-xl">
+              <SelectGroup>
+                {Object.keys(LANGUAGES).map((lang,i) => {
+                  return <SelectItem key={i} value={lang}>{LANGUAGES[lang]}</SelectItem>
+                })}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
           {
-           header.nav.map((item: any, i: number) => {
+            header.nav.map((item: any, i: number) => {
 
               return (
                 <NavItem key={i} label={item.label} to={item.items[0][1]} />

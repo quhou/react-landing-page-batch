@@ -14,7 +14,8 @@ import Footer from '../components/Footer';
 import { Helmet } from 'react-helmet-async';
 import { initialPageData, type PageData } from '@/types';
 // import axios from 'axios';
-import { BASE_URL, getKeyword, setUtilsAllKeywordData } from '@/lib/utils';
+import { BASE_URL, getCurLang, getKeyword, setCurLang, setUtilsAllKeywordData } from '@/lib/utils';
+import { useParams } from 'react-router-dom';
 
 export default function Home() {
     const [keywordData, setKeywordData] = useState<any>([]); // 初始为 null，而不是 []
@@ -23,6 +24,8 @@ export default function Home() {
     const [keywordLoading, setKeywordLoading] = useState(true);
     const [error, setError] = useState(null);
     const keyword = getKeyword();
+    const params = useParams();
+    const text = params["*"] || "";
 
     const fetchKeywordData = async () => {
         try {
@@ -31,6 +34,9 @@ export default function Home() {
             const json = await res.json();
             setKeywordData(json);
             setUtilsAllKeywordData(json)
+
+            setCurLang(json[text].language)
+
         } catch (err: any) {
             setError(err.message);
             console.error(err)

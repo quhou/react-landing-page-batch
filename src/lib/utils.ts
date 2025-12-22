@@ -8,6 +8,57 @@ export const BASE_IMAGE_URL = `${BASE_URL}/static/images`
 
 let allKeywordData: any = {}
 
+let curLang = ""
+
+export const setUtilsAllKeywordData = (data: any) => {
+  allKeywordData = data
+}
+export const setCurLang = (lang: string) => {
+  curLang = lang
+}
+
+
+export const LANGUAGES = {
+  "en": "English",
+  "fr": "French",
+  "es": "Spanish",
+  "pt": "Portuguese(Brasil)",
+  "zh": "Simplified Chinese",
+  "ru": "Russian",
+  "de": "German",
+  // "ar": "Arabic",
+  "id": "Indonesian",
+  "ko": "Korean",
+  "jp": "Japanese",
+}
+
+export const LANGUAGES_WAVE_SPEED = {
+  "en": "en",
+  "fr": "fr",
+  "es": "es",
+  "pt": "pt",
+  "zh": "en",
+  "ru": "en",
+  "de": "de",
+  "id": "id",
+  "ko": "ko",
+  "jp": "ja",
+}
+
+export const LANGUAGES_WAVE_SPEED_ECOMMER = {
+  "en": "en",
+  "fr": "en",
+  "es": "en",
+  "pt": "en",
+  "zh": "en",
+  "ru": "en",
+  "de": "en",
+  "id": "en",
+  "ko": "en",
+  "jp": "en",
+}
+
+
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
@@ -28,8 +79,9 @@ export function getOriginKeyword() {
   const text = params["*"] || "";
   const keyword: string = allKeywordData[text].keyword
   // meme-generator
-  return keyword.split("-").map(t => uppercaseFirstLetter(t)).join(" ")
+  return keyword
 }
+
 
 export function uppercaseFirstLetter(text: string) {
   return text[0].toUpperCase() + text.slice(1)
@@ -101,9 +153,6 @@ export function detectLanguage() {
 }
 
 
-export const setUtilsAllKeywordData = (data: any) => {
-  allKeywordData = data
-}
 
 export function isMatchAiTools() {
 
@@ -123,5 +172,21 @@ export function getLinksWithLang(data: Array<any>, lang: string): Array<any> {
 }
 
 export function getTryButtonLink() {
-  return isMatchAiTools() ? "https://wavespeed.ai/studio/ecommerce" : "https://wavespeed.ai/studio"
+  return isMatchAiTools() ? getCurLangEcommerceLink(curLang) : getCurLangStudioLink(curLang)
+}
+
+function getCurLangEcommerceLink(lang:string) {
+    return `https://wavespeed.ai/${LANGUAGES_WAVE_SPEED_ECOMMER[lang]}/studio/ecommerce`
+}
+
+
+function getCurLangStudioLink(lang:string) {
+    return `https://wavespeed.ai/${LANGUAGES_WAVE_SPEED[lang]}/studio`
+}
+
+
+export function getCurTranslatedLinkWithSelectLang(keyword: string, lang: string) {
+  const curLangKeywords = Object.entries(allKeywordData).filter(([key, value]) => value.language === lang)
+  const translatedItem = curLangKeywords.find(([key,value])=>value.keyword === keyword)[0]
+  return translatedItem
 }

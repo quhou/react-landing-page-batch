@@ -1,9 +1,9 @@
 import { Button } from './ui/button';
 import type { PageData } from '@/types';
-import { BASE_IMAGE_URL, getOriginKeyword, getTryButtonLink } from '@/lib/utils';
+import { BASE_IMAGE_URL, getOriginKeyword, getTryButtonLink, kebeToPascal } from '@/lib/utils';
 
 export default function HeroSection({ hero }: { hero: any }) {
-  const originKeyword = getOriginKeyword()
+  const originKeyword = kebeToPascal(getOriginKeyword())
   const image_url = `${BASE_IMAGE_URL}/${originKeyword}.png`
   return (
     <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-linear-to-b from-[#030033] via-[#030033] to-black pt-20 pb-[120px]">

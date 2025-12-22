@@ -3,24 +3,12 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 
 import { useEffect, useState } from "react";
 
-import { detectLanguage, getCurLang, getLinksWithLang, kebeToPascal, snakeToPascal, toLowerKebe } from "@/lib/utils";
+import { detectLanguage, getCurLang, getLinksWithLang, kebeToPascal, LANGUAGES, snakeToPascal, toLowerKebe } from "@/lib/utils";
 import KeyWordLink from "../data/keywordLink.json"
 
 import keyword from "../data/keyword.json"
 
 
-const languages = {
-  "en": "English",
-  "fr": "French",
-  "es": "Spanish",
-  "pt": "Portuguese",
-  "zh": "Simplified Chinese",
-  "ru": "Russian",
-  "de": "German",
-  "ar": "Arabic",
-  "ko": "Korean",
-  "jp": "Japanese",
-}
 
 
 export default function RelatedAITools({ relatedAITools, data }: { relatedAITools: any, data: any }) {
@@ -75,7 +63,7 @@ export default function RelatedAITools({ relatedAITools, data }: { relatedAITool
         </div>
         {/* TapBar */}
         <div className="flex flex-wrap justify-center gap-3">
-          {Object.keys(languages).map((lang, index) => (
+          {Object.keys(LANGUAGES).map((lang, index) => (
             <Button
               onClick={switchLanauge.bind(null, lang)}
               key={index}
@@ -84,7 +72,7 @@ export default function RelatedAITools({ relatedAITools, data }: { relatedAITool
                 ${curLang === lang ? 'border-blue-500 text-blue-400' : 'border-gray-800 text-gray-300'} cursor-pointer p-6 bg-[#111111] border  rounded-xl text-sm font-medium  hover:border-blue-500 hover:text-blue-400 transition-all
               `}
             >
-              {languages[lang]}
+              {LANGUAGES[lang]}
             </Button>
           ))}
         </div>
